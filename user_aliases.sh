@@ -167,7 +167,7 @@ if type __git_complete >/dev/null 2>&1; then
 		"gd:_git_diff"
 		"gl:_git_log"
 		"grs:_git_restore"
-    "gre:_git_reset"
+        "gre:_git_reset"
 		"gcp:_git_cherry_pick"
 		"grb:_git_rebase"
 		"gco:_git_checkout"

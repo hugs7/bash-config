@@ -157,6 +157,11 @@ if type __git_complete >/dev/null 2>&1; then
 	_git_db() {
 		_git_complete_all_branches
 	}
+	# `git rc` (rerere-aware rebase --continue loop) takes no arguments; without
+	# this, completion misparses the alias and falls back to filenames.
+	_git_rc() {
+		compopt +o default +o bashdefault 2>/dev/null
+	}
 
 	git_alias_completions=(
 		"g:_git"

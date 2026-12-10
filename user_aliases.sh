@@ -8,6 +8,8 @@ take() {
 # System
 alias sau='sudo apt update && sudo apt upgrade -y'
 alias df='df -hT --exclude-type=tmpfs --exclude-type=devtmpfs --exclude-type=efivarfs --exclude-type=proc --exclude-type=sysfs --exclude-type=cgroup --exclude-type=debugfs --exclude-type=tracefs --exclude-type=pstore --exclude-type=bpf --exclude-type=securityfs --exclude-type=devpts'
+alias mem-info='sudo dmidecode -t memory'
+alias mem-speed="mem-info | grep 'Configured Memory Speed'"
 
 # Git aliases
 alias g=git
@@ -201,3 +203,4 @@ fi
 alias a='amp'
 alias atc='a threads continue'
 alias atcl='atc --last'
+

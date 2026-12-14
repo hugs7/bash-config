@@ -6,10 +6,17 @@ take() {
 }
 
 # System
-alias sau='sudo apt update && sudo apt upgrade -y'
-alias df='df -hT --exclude-type=tmpfs --exclude-type=devtmpfs --exclude-type=efivarfs --exclude-type=proc --exclude-type=sysfs --exclude-type=cgroup --exclude-type=debugfs --exclude-type=tracefs --exclude-type=pstore --exclude-type=bpf --exclude-type=securityfs --exclude-type=devpts'
-alias mem-info='sudo dmidecode -t memory'
-alias mem-speed="mem-info | grep 'Configured Memory Speed'"
+if [ "$IS_WINDOWS" = true ]; then
+  # Windows (Git Bash): GNU df flags like -T/--exclude-type are unsupported
+  alias df='df -h'
+  # clip: clip.exe is already on PATH on Windows, no alias needed
+else
+  alias sau='sudo apt update && sudo apt upgrade -y'
+  alias df='df -hT --exclude-type=tmpfs --exclude-type=devtmpfs --exclude-type=efivarfs --exclude-type=proc --exclude-type=sysfs --exclude-type=cgroup --exclude-type=debugfs --exclude-type=tracefs --exclude-type=pstore --exclude-type=bpf --exclude-type=securityfs --exclude-type=devpts'
+  alias mem-info='sudo dmidecode -t memory'
+  alias mem-speed="mem-info | grep 'Configured Memory Speed'"
+  alias clip='xclip -selection clipboard'
+fi
 
 # Git aliases
 alias g=git
@@ -45,8 +52,13 @@ alias clip='xclip -selection clipboard'
 
 # Find directories by name, case-insensitively. Additional arguments are
 # passed directly to fd, for example: fdir config ~/projects --max-depth 3
+# (called `fdfind` on Linux, `fd` on Windows)
 fdir() {
-	fdfind --type directory --ignore-case "$@"
+	if command -v fdfind >/dev/null 2>&1; then
+		fdfind --type directory --ignore-case "$@"
+	else
+		fd --type directory --ignore-case "$@"
+	fi
 }
 
 # Neovim
@@ -203,4 +215,8 @@ fi
 alias a='amp'
 alias atc='a threads continue'
 alias atcl='atc --last'
+
+# Terminal
+alias caret='printf "\e[?25h\e[6 q"'
+alias fixterm='printf "\e[?25h\e[6 q\e[?1000l\e[?1002l\e[?1003l\e[?1006l"'
 

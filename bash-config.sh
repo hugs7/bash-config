@@ -4,7 +4,10 @@ alias rs='. ~/.bashrc'
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
 if ! shopt -oq posix; then
-  if [ -f /usr/share/bash-completion/bash_completion ]; then
+  if [ -f "$HOME/.local/share/bash-completion/bash_completion" ]; then
+    # User-local install (e.g. manually installed bash-completion 2.19+)
+    . "$HOME/.local/share/bash-completion/bash_completion"
+  elif [ -f /usr/share/bash-completion/bash_completion ]; then
     . /usr/share/bash-completion/bash_completion
   elif [ -f /etc/bash_completion ]; then
     . /etc/bash_completion
@@ -28,6 +31,13 @@ pathadd_safe() {
 
 # Local applications on path
 pathadd_safe "$HOME/.local/bin"
+
+# Detect platform (Git Bash/MSYS/Cygwin on Windows vs Linux/macOS)
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) IS_WINDOWS=true ;;
+  *) IS_WINDOWS=false ;;
+esac
+export IS_WINDOWS
 
 # Get the directory where this script is located
 BASH_CONFIG_DIR="$HOME/.bash-config"

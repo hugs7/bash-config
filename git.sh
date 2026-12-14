@@ -10,3 +10,12 @@ fi
 if [ -f /usr/share/git/completion/git-prompt.sh ]; then
     source /usr/share/git/completion/git-prompt.sh
 fi
+
+# Fallback when no system git-prompt is installed (e.g. Git for Windows ships
+# no bash completions): keep `$(__git_ps1 ...)` in PS1 from erroring each prompt.
+if ! type __git_ps1 >/dev/null 2>&1; then
+    __git_ps1() {
+        local branch
+        branch=$(git symbolic-ref --short HEAD 2>/dev/null) && printf ' (%s)' "$branch"
+    }
+fi

@@ -217,6 +217,11 @@ alias atc='a threads continue'
 alias atcl='atc --last'
 
 # Terminal
-alias caret='printf "\e[?25h\e[6 q"'
-alias fixterm='printf "\e[?25h\e[6 q\e[?1000l\e[?1002l\e[?1003l\e[?1006l"'
+caret() { 
+    printf '\e[?25h\e[6 q'; 
+}
+
+fixterm() {
+    printf '\e[?25h\e[6 q\e[?1000l\e[?1002l\e[?1003l\e[?1006l'; 
+}
 

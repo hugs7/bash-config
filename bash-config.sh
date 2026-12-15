@@ -1,8 +1,12 @@
+# ~/.bashrc may define these names as aliases. Aliases expand at parse time,
+# which would corrupt the function definitions below (e.g. `rs() {` becomes
+# `<alias body>() {`), so clear them before defining anything.
+unalias rs caret fixterm 2>/dev/null
+
 # Reload shell config and restore terminal state (cursor + mouse modes).
-# unalias: ~/.bashrc may redefine `rs` as an alias, which would shadow this function.
 rs() {
   . ~/.bashrc
-  unalias rs 2>/dev/null
+  unalias rs caret fixterm 2>/dev/null
   fixterm
 }
 

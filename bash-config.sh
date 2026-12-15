@@ -2,6 +2,7 @@
 rs() {
   . ~/.bashrc
   fixterm
+  caret
 }
 
 # enable programmable completion features (you don't need to enable

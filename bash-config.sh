@@ -1,10 +1,18 @@
-alias rs='. ~/.bashrc'
+# Reload shell config and restore terminal state (cursor + mouse modes).
+rs() {
+  . ~/.bashrc
+  fixterm
+  caret
+}
 
 # enable programmable completion features (you don't need to enable
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
 if ! shopt -oq posix; then
-  if [ -f /usr/share/bash-completion/bash_completion ]; then
+  if [ -f "$HOME/.local/share/bash-completion/bash_completion" ]; then
+    # User-local install (e.g. manually installed bash-completion 2.19+)
+    . "$HOME/.local/share/bash-completion/bash_completion"
+  elif [ -f /usr/share/bash-completion/bash_completion ]; then
     . /usr/share/bash-completion/bash_completion
   elif [ -f /etc/bash_completion ]; then
     . /etc/bash_completion
@@ -29,6 +37,13 @@ pathadd_safe() {
 # Local applications on path
 pathadd_safe "$HOME/.local/bin"
 
+# Detect platform (Git Bash/MSYS/Cygwin on Windows vs Linux/macOS)
+case "$(uname -s)" in
+  MINGW* | MSYS* | CYGWIN*) IS_WINDOWS=true ;;
+  *) IS_WINDOWS=false ;;
+esac
+export IS_WINDOWS
+
 # Get the directory where this script is located
 BASH_CONFIG_DIR="$HOME/.bash-config"
 
@@ -42,6 +57,11 @@ import_module() {
   fi
 }
 
+# Platform-specific modules
+if [ "$IS_WINDOWS" = true ]; then
+  import_module "windows.sh"
+fi
+
 import_module "git.sh"
 
 GREEN="\[\033[1;32m\]"
@@ -49,7 +69,7 @@ BLUE="\[\033[1;34m\]"
 CYAN="\[\033[1;36m\]"
 RESET="\[\033[0m\]"
 
-export PS1="${GREEN}\u@\h${RESET}:${BLUE}\w${RESET}${CYAN}\$(__git_ps1 ' (%s)')${RESET}\$ "  
+export PS1="${GREEN}\u@\h${RESET}:${BLUE}\w${RESET}${CYAN}\$(__git_ps1 ' (%s)')${RESET}\$ "
 
 import_module "user_aliases.sh"
 import_module "nvm.sh"

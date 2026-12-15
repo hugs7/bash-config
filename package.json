@@ -1,0 +1,17 @@
+{
+  "name": "bash-config",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write \"*.sh\"",
+    "format:check": "prettier --check \"*.sh\""
+  },
+  "prettier": {
+    "plugins": [
+      "prettier-plugin-sh"
+    ]
+  },
+  "devDependencies": {
+    "prettier": "^3.7.0",
+    "prettier-plugin-sh": "^0.18.0"
+  }
+}

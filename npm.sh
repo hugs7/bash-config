@@ -7,12 +7,12 @@ cleannode() {
   echo "🔍 Searching for node_modules in $dir..."
   local dirs=($(findnode "$dir"))
   local count=${#dirs[@]}
-  
+
   if [ $count -eq 0 ]; then
     echo "✓ No node_modules directories found"
     return 0
   fi
-  
+
   echo "🗑️  Found $count node_modules director$([ $count -eq 1 ] && echo 'y' || echo 'ies')"
   local i=0
   for nm in "${dirs[@]}"; do
@@ -66,4 +66,3 @@ regen-lock() {
   echo "🎉 Regenerate pnpm-lock complete!"
 
 }
-

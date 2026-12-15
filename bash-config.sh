@@ -39,7 +39,7 @@ pathadd_safe "$HOME/.local/bin"
 
 # Detect platform (Git Bash/MSYS/Cygwin on Windows vs Linux/macOS)
 case "$(uname -s)" in
-  MINGW*|MSYS*|CYGWIN*) IS_WINDOWS=true ;;
+  MINGW* | MSYS* | CYGWIN*) IS_WINDOWS=true ;;
   *) IS_WINDOWS=false ;;
 esac
 export IS_WINDOWS
@@ -69,7 +69,7 @@ BLUE="\[\033[1;34m\]"
 CYAN="\[\033[1;36m\]"
 RESET="\[\033[0m\]"
 
-export PS1="${GREEN}\u@\h${RESET}:${BLUE}\w${RESET}${CYAN}\$(__git_ps1 ' (%s)')${RESET}\$ "  
+export PS1="${GREEN}\u@\h${RESET}:${BLUE}\w${RESET}${CYAN}\$(__git_ps1 ' (%s)')${RESET}\$ "
 
 import_module "user_aliases.sh"
 import_module "nvm.sh"

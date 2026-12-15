@@ -54,11 +54,11 @@ alias clip='xclip -selection clipboard'
 # passed directly to fd, for example: fdir config ~/projects --max-depth 3
 # (called `fdfind` on Linux, `fd` on Windows)
 fdir() {
-	if command -v fdfind >/dev/null 2>&1; then
-		fdfind --type directory --ignore-case "$@"
-	else
-		fd --type directory --ignore-case "$@"
-	fi
+  if command -v fdfind > /dev/null 2>&1; then
+    fdfind --type directory --ignore-case "$@"
+  else
+    fd --type directory --ignore-case "$@"
+  fi
 }
 
 # Neovim
@@ -150,65 +150,65 @@ alias pcov='pte -- --coverage'
 alias pbt='pi && pb && pte'
 
 # Register git completion helpers for the aliases that need them.
-if type __git_complete >/dev/null 2>&1; then
-	# Complete both local and remote branch names (remote prefix stripped, and
-	# origin/HEAD filtered out) so `git db` can target remote-only branches.
-	_git_complete_all_branches() {
-		__gitcomp_nl "$(
-			{
-				git for-each-ref --format='%(refname:short)' refs/heads 2>/dev/null
-				git for-each-ref --format='%(refname)' refs/remotes 2>/dev/null |
-					grep -v '/HEAD$' | sed 's#^refs/remotes/[^/]*/##'
-			} | sort -u
-		)"
-	}
-	_git_delete_branch_alias() {
-		_git_complete_all_branches
-	}
-	_git_delete_branch() {
-		_git_complete_all_branches
-	}
-	_git_db() {
-		_git_complete_all_branches
-	}
-	# `git rc` (rerere-aware rebase --continue loop) takes no arguments; without
-	# this, completion misparses the alias and falls back to filenames.
-	_git_rc() {
-		compopt +o default +o bashdefault 2>/dev/null
-	}
+if type __git_complete > /dev/null 2>&1; then
+  # Complete both local and remote branch names (remote prefix stripped, and
+  # origin/HEAD filtered out) so `git db` can target remote-only branches.
+  _git_complete_all_branches() {
+    __gitcomp_nl "$(
+      {
+        git for-each-ref --format='%(refname:short)' refs/heads 2> /dev/null
+        git for-each-ref --format='%(refname)' refs/remotes 2> /dev/null \
+          | grep -v '/HEAD$' | sed 's#^refs/remotes/[^/]*/##'
+      } | sort -u
+    )"
+  }
+  _git_delete_branch_alias() {
+    _git_complete_all_branches
+  }
+  _git_delete_branch() {
+    _git_complete_all_branches
+  }
+  _git_db() {
+    _git_complete_all_branches
+  }
+  # `git rc` (rerere-aware rebase --continue loop) takes no arguments; without
+  # this, completion misparses the alias and falls back to filenames.
+  _git_rc() {
+    compopt +o default +o bashdefault 2> /dev/null
+  }
 
-	git_alias_completions=(
-		"g:_git"
-		"gs:_git_status"
-		"gst:_git_status"
-		"gbr:_git_branch"
-		"gcm:_git_commit"
-		"gd:_git_diff"
-		"gl:_git_log"
-		"grs:_git_restore"
-        "gre:_git_reset"
-		"gcp:_git_cherry_pick"
-		"grb:_git_rebase"
-		"gco:_git_checkout"
-		"gpro:_git_remote"
-		"gpu:_git_push"
-		"gpushu:_git_push"
-		"gf:_git_fetch"
-		"ga:_git_add"
-		"gad:_git_add"
-		"gpull:_git_pull"
-		"gpul:_git_pull"
-		"gt:_git_log"
-		"gcl:_git_clone"
-		"grv:_git_revert"
-		"gqpr:_git"
-		"gdb:_git_delete_branch_alias"
-	)
-	for completion in "${git_alias_completions[@]}"; do
-		alias_name=${completion%%:*}
-		func_name=${completion#*:}
-		__git_complete "$alias_name" "$func_name"
-	done
+  git_alias_completions=(
+    "g:_git"
+    "gs:_git_status"
+    "gst:_git_status"
+    "gbr:_git_branch"
+    "gcm:_git_commit"
+    "gd:_git_diff"
+    "gl:_git_log"
+    "grs:_git_restore"
+    "gre:_git_reset"
+    "gcp:_git_cherry_pick"
+    "grb:_git_rebase"
+    "gco:_git_checkout"
+    "gpro:_git_remote"
+    "gpu:_git_push"
+    "gpushu:_git_push"
+    "gf:_git_fetch"
+    "ga:_git_add"
+    "gad:_git_add"
+    "gpull:_git_pull"
+    "gpul:_git_pull"
+    "gt:_git_log"
+    "gcl:_git_clone"
+    "grv:_git_revert"
+    "gqpr:_git"
+    "gdb:_git_delete_branch_alias"
+  )
+  for completion in "${git_alias_completions[@]}"; do
+    alias_name=${completion%%:*}
+    func_name=${completion#*:}
+    __git_complete "$alias_name" "$func_name"
+  done
 fi
 
 # Amp
@@ -217,11 +217,10 @@ alias atc='a threads continue'
 alias atcl='atc --last'
 
 # Terminal
-caret() { 
-    printf '\e[?25h\e[6 q'; 
+caret() {
+  printf '\e[?25h\e[6 q'
 }
 
 fixterm() {
-    printf '\e[?25h\e[6 q\e[?1000l\e[?1002l\e[?1003l\e[?1006l'; 
+  printf '\e[?25h\e[6 q\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
 }
-

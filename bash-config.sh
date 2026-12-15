@@ -57,6 +57,11 @@ import_module() {
   fi
 }
 
+# Platform-specific modules
+if [ "$IS_WINDOWS" = true ]; then
+  import_module "windows.sh"
+fi
+
 import_module "git.sh"
 
 GREEN="\[\033[1;32m\]"

@@ -47,9 +47,6 @@ alias gqpr='g qpr'
 alias gdb='g db'
 alias pt='g pull; g tree'
 
-# Clipboard
-alias clip='xclip -selection clipboard'
-
 # Find directories by name, case-insensitively. Additional arguments are
 # passed directly to fd, for example: fdir config ~/projects --max-depth 3
 # (called `fdfind` on Linux, `fd` on Windows)

@@ -1,4 +1,6 @@
 # Reload shell config and restore terminal state (cursor + mouse modes).
+# Remove the legacy alias before defining its replacement.
+unalias rs 2> /dev/null || true
 rs() {
   . ~/.bashrc
   fixterm

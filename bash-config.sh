@@ -79,3 +79,10 @@ export PS1="${GREEN}\u@\h${RESET}:${BLUE}\w${RESET}${CYAN}\$(__git_ps1 ' (%s)')$
 import_module "user_aliases.sh"
 import_module "nvm.sh"
 import_module "npm.sh"
+
+# Heal the terminal before every prompt: TUI programs (e.g. Next.js 16's upgrade
+# menu during `pnpm dev`) can leave the cursor hidden after Ctrl+C. fixterm fixes it.
+case ";${PROMPT_COMMAND-};" in
+  *fixterm*) ;;
+  *) PROMPT_COMMAND="${PROMPT_COMMAND:+${PROMPT_COMMAND};}fixterm" ;;
+esac
